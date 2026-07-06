@@ -1,0 +1,97 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('devlog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+---
+
+<Layout title={post.data.title} description={post.data.summary}>
+  <article class="entry">
+    <a href="/devlog" class="back">&larr; All entries</a>
+    <div class="entry-tags">
+      {post.data.tags.map((t: string) => <span class="tag">{t}</span>)}
+    </div>
+    <h1>{post.data.title}</h1>
+    <p class="date">{dateFmt.format(post.data.date)}</p>
+    <div class="panel body">
+      <Content />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .entry {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 0 4rem;
+  }
+
+  .back {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+
+  .back:hover {
+    color: var(--cyan);
+  }
+
+  .entry-tags {
+    margin-bottom: 0.5rem;
+  }
+
+  .entry h1 {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    margin-bottom: 0.3em;
+  }
+
+  .date {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--amber);
+    margin-bottom: 2rem;
+  }
+
+  .body {
+    font-size: 1.02rem;
+  }
+
+  .body :global(h2) {
+    font-size: 1.3rem;
+    margin-top: 1.6em;
+  }
+
+  .body :global(h3) {
+    font-size: 1.1rem;
+    margin-top: 1.4em;
+  }
+
+  .body :global(p) {
+    color: var(--text-bright);
+    opacity: 0.9;
+  }
+
+  .body :global(ul),
+  .body :global(ol) {
+    color: var(--text-bright);
+    opacity: 0.9;
+  }
+
+  .body :global(a) {
+    color: var(--cyan);
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="disclaimer">
+      Project Eden is an independent, non-commercial passion project. It is not affiliated with,
+      endorsed by, or in competition with EVE Online or CCP Games — just heavily inspired by them.
+    </p>
+    <p class="copy">&copy; {year} Project Eden &middot; built while learning Rust</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border-dim);
+    margin-top: 4rem;
+    padding: 2rem 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .disclaimer {
+    font-size: 0.8rem;
+    max-width: 60ch;
+  }
+
+  .copy {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    opacity: 0.7;
+  }
+</style>

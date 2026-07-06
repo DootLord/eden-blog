@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg-void: #050710;
+  --bg-panel: #0b0f1c;
+  --bg-panel-raised: #101627;
+  --border-dim: #1e2740;
+  --cyan: #4ce7ff;
+  --cyan-dim: #1f5b6e;
+  --amber: #ffb347;
+  --amber-dim: #7a5a24;
+  --text-bright: #eaf6ff;
+  --text-dim: #8fa3bf;
+  --danger: #ff5d5d;
+
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-void);
+  color: var(--text-bright);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-bright);
+  margin: 0 0 0.6em;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover {
+  text-shadow: 0 0 8px var(--cyan);
+}
+
+p {
+  color: var(--text-dim);
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+pre {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dim);
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: 2px;
+}
+
+code {
+  color: var(--cyan);
+}
+
+::selection {
+  background: var(--cyan);
+  color: var(--bg-void);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Starfield background */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--bg-void);
+  overflow: hidden;
+}
+
+.starfield::before,
+.starfield::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #ffffff 100%, transparent),
+    radial-gradient(1px 1px at 140px 90px, #ffffff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 60px 160px, #bcd9ff 100%, transparent),
+    radial-gradient(1px 1px at 200px 220px, #ffffff 100%, transparent),
+    radial-gradient(1px 1px at 240px 40px, #ffffff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 320px 120px, #bcd9ff 100%, transparent),
+    radial-gradient(1px 1px at 10px 260px, #ffffff 100%, transparent),
+    radial-gradient(1px 1px at 350px 300px, #ffffff 100%, transparent);
+  background-size: 400px 400px;
+  opacity: 0.6;
+  animation: drift 120s linear infinite;
+}
+
+.starfield::after {
+  background-size: 600px 600px;
+  opacity: 0.35;
+  animation-duration: 200s;
+  animation-direction: reverse;
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-400px, -400px, 0); }
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* HUD panel */
+.panel {
+  position: relative;
+  background: linear-gradient(160deg, var(--bg-panel), var(--bg-panel-raised));
+  border: 1px solid var(--border-dim);
+  clip-path: polygon(
+    16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px
+  );
+  padding: 1.75rem;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-top: 2px solid var(--cyan);
+  border-left: 2px solid var(--cyan);
+  opacity: 0.9;
+}
+
+.panel::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  border-bottom: 2px solid var(--cyan);
+  border-right: 2px solid var(--cyan);
+  opacity: 0.9;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  border: 1px solid var(--amber-dim);
+  background: rgba(255, 179, 71, 0.06);
+  padding: 0.2em 0.6em;
+  border-radius: 2px;
+  margin: 0 0.4em 0.4em 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  border: 1px solid var(--cyan-dim);
+  background: rgba(76, 231, 255, 0.05);
+  padding: 0.75em 1.4em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  background: rgba(76, 231, 255, 0.14);
+  border-color: var(--cyan);
+  text-shadow: 0 0 8px var(--cyan);
+}
+
+.btn.amber {
+  color: var(--amber);
+  border-color: var(--amber-dim);
+  background: rgba(255, 179, 71, 0.05);
+}
+
+.btn.amber:hover {
+  background: rgba(255, 179, 71, 0.14);
+  border-color: var(--amber);
+  text-shadow: 0 0 8px var(--amber);
+}
+
+.glow {
+  text-shadow: 0 0 12px var(--cyan);
+}
