@@ -39,7 +39,7 @@ UI, while forcing myself to write the actual simulation logic in Rust. No escape
 could easily have been just another web project, but like Rust itself, it's a good excuse to learn
 something new.
 
-## What's next
+## What's next for me
 
 The plan for the first few devlog entries is to cover:
 
