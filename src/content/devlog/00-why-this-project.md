@@ -6,11 +6,11 @@ tags: ["intro", "planning"]
 ---
 
 I started this project as a way to actually learn Rust, not just skim through a tutorial and call
-it done. EVE Online has always inspired me with the sheer vastness of its world, and while I don't
-expect to capture even a measurable fraction of that scale, it's an excellent foundation and
-testbed for exploring what Rust is capable of — performance, systems-level thinking, and handling
-the kind of large-scale server load a platform like that demands, on a language that's as fast as
-it is new and, frankly, a little scary to me.
+it done. EVE Online has always inspired me with the sheer vastness of its world. I don't expect to
+capture even a measurable fraction of that scale, but it's an excellent foundation and testbed for
+exploring what Rust is capable of: performance, systems-level thinking, and handling the kind of
+large-scale server load a platform like that demands. It's a language that's as fast as it is new,
+and honestly, a little scary to me.
 
 This blog is where I'll keep a log of that journey: learning Rust, and how it ties back into
 building this project.
@@ -25,19 +25,19 @@ A few things up front:
 ## Learning Rust so far
 
 I'm already a fan. A lot of the "gotchas" people warned me about turn out to make a lot of sense
-once you see *why* they exist in the first place — the safety guarantees click in a way I wasn't
-expecting. I get why people love this language so much. Whether the frustrations hold up over
-time, I honestly don't know yet — ask me again in a few months — but the early impression is a
-good one.
+once you see *why* they exist in the first place. The safety guarantees click in a way I wasn't
+expecting, and I get why people love this language so much. Whether the frustrations hold up over
+time, I honestly don't know yet. Ask me again in a few months. But the early impression is a good
+one.
 
 ## Why Tauri
 
-I've got a lot of experience in standard web dev — Angular, React — so building this on Tauri
-feels like a natural fit: a Rust backend with a web-based frontend, native-feeling without
-committing to a full Electron-sized binary. It lets me lean on the web tech I already know for the
-UI, while forcing myself to write the actual simulation logic in Rust. No escape hatches. This
-could easily have been just another web project, but like Rust itself, it's a good excuse to learn
-something new.
+I've got a lot of experience in standard web dev (Angular, React), so building this on Tauri feels
+like a natural fit. It's a Rust backend with a web-based frontend, native-feeling without
+committing to a full Electron-sized binary. That means I can lean on the web tech I already know
+for the UI, while forcing myself to write the actual simulation logic in Rust. No escape hatches.
+This could easily have been just another web project, but like Rust itself, it's a good excuse to
+learn something new.
 
 ## What's next for me
 
