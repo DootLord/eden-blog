@@ -9,11 +9,11 @@ const posts = (await getCollection('devlog', ({ data }) => !data.draft)).sort(
 const dateFmt = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 ---
 
-<Layout title="Devlog" description="Development log for Project Eden — notes on Rust, Tauri and building a space sandbox from scratch.">
+<Layout title="Devlog" description="My development log for Project Eden: notes on Rust, Tauri, and building a space sandbox from scratch.">
   <section class="header">
     <p class="tag">Transmission Log</p>
     <h1>Devlog</h1>
-    <p class="sub">Field notes from building Project Eden — the wins, the Rust borrow-checker
+    <p class="sub">Field notes from building Project Eden. The wins, the Rust borrow-checker
       battles, and everything in between.</p>
   </section>
 
