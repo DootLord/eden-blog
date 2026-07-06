@@ -1,13 +1,19 @@
 ---
 title: "Why I'm Building This"
-date: 2026-06-01
-summary: "The pitch, the disclaimer, and why Tauri + Rust felt like the right (terrifying) place to start."
+date: 2026-07-06
+summary: "Why EVE Online's scale got me chasing Rust, and why Tauri felt like the right (terrifying) place to start."
 tags: ["intro", "planning"]
 ---
 
-I've sunk more hours into EVE Online than I'd like to admit, and for a long time I've wanted to
-understand *how* something like it actually works under the hood — not just play it, build a
-small piece of one.
+I started this project as a way to actually learn Rust, not just skim through a tutorial and call
+it done. EVE Online has always inspired me with the sheer vastness of its world, and while I don't
+expect to capture even a measurable fraction of that scale, it's an excellent foundation and
+testbed for exploring what Rust is capable of — performance, systems-level thinking, and handling
+the kind of large-scale server load a platform like that demands, on a language that's as fast as
+it is new and, frankly, a little scary to me.
+
+This blog is where I'll keep a log of that journey: learning Rust, and how it ties back into
+building this project.
 
 A few things up front:
 
@@ -16,11 +22,22 @@ A few things up front:
 - I have basically no prior experience with Rust. I've written games before, but always in
   garbage-collected languages. This is my first real attempt at systems programming.
 
+## Learning Rust so far
+
+I'm already a fan. A lot of the "gotchas" people warned me about turn out to make a lot of sense
+once you see *why* they exist in the first place — the safety guarantees click in a way I wasn't
+expecting. I get why people love this language so much. Whether the frustrations hold up over
+time, I honestly don't know yet — ask me again in a few months — but the early impression is a
+good one.
+
 ## Why Tauri
 
-I wanted a native-feeling client without committing to a full Electron-sized binary, and Tauri's
-pitch — a Rust backend with a web-based frontend — meant I could lean on web tech for UI while
-forcing myself to write the actual simulation logic in Rust. No escape hatches.
+I've got a lot of experience in standard web dev — Angular, React — so building this on Tauri
+feels like a natural fit: a Rust backend with a web-based frontend, native-feeling without
+committing to a full Electron-sized binary. It lets me lean on the web tech I already know for the
+UI, while forcing myself to write the actual simulation logic in Rust. No escape hatches. This
+could easily have been just another web project, but like Rust itself, it's a good excuse to learn
+something new.
 
 ## What's next
 
